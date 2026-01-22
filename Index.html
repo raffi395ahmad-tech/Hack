@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Cek Lokasi</title>
+</head>
+<body>
+  <h2>Cek Lokasi Kamu</h2>
+  <button onclick="ambilLokasi()">Izinkan Lokasi</button>
+
+  <p id="hasil"></p>
+
+  <script>
+    function ambilLokasi() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          function (posisi) {
+            let lat = posisi.coords.latitude;
+            let lon = posisi.coords.longitude;
+
+            document.getElementById("hasil").innerHTML =
+              "Latitude: " + lat + "<br>Longitude: " + lon;
+          },
+          function () {
+            alert("Izin lokasi ditolak");
+          }
+        );
+      } else {
+        alert("Browser tidak mendukung lokasi");
+      }
+    }
+  </script>
+</body>
+</html>
